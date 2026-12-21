@@ -343,6 +343,7 @@ let menu=[
 {id:'pepsi15',c:'drink',i:'pepsi',n:['Пепси 1,5 л','Пепси 1,5 л'],d:['Холодная, в бутылке','Муздак, бөтөлкөдө'],p:170},
 {id:'pepsi2',c:'drink',i:'pepsi',n:['Пепси 2 л','Пепси 2 л'],d:['Холодная, в бутылке','Муздак, бөтөлкөдө'],p:200}
 ];
+document.body.insertAdjacentHTML('afterbegin','<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'+Object.values(ic).join('')+'</div>');
 const $=i=>document.getElementById(i);
 const SB='https://lhjqrrpxsnnahdvdstxe.supabase.co',KEY='sb_publishable_ssbe8dqMqujlYuzwC2S5zw_eP_4DVAm',H={apikey:KEY,Authorization:'Bearer '+KEY};
 let FEE=199,FREE=2000;
