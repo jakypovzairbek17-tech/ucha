@@ -33,6 +33,7 @@ input,select,textarea{width:100%;font-size:16px;padding:9px 11px;border:1px soli
 label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .muted{color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d120e;color:#fff;border-radius:12px;padding:12px 18px;z-index:20;display:none}
+.pw{position:relative}.pw input{padding-right:48px}.eye{position:absolute;right:4px;bottom:3px;width:40px;height:38px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;color:var(--mut)}
 #login{max-width:400px;margin:60px auto;display:grid;gap:12px}
 #login img{width:110px;justify-self:center;border-radius:50%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -55,7 +56,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
   <img src="logo.jpg" alt="Логотип УЧА">
   <h2 style="text-align:center">Вход в админ панель</h2>
   <label>Электронная почта<input id="email" type="email" autocomplete="username" required></label>
-  <label>Пароль<input id="pass" type="password" autocomplete="current-password" required minlength="6"></label>
+  <label class="pw">Пароль<input id="pass" type="password" autocomplete="current-password" required minlength="6"><button type="button" class="eye" aria-label="Показать пароль"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
   <button class="btn" type="submit">Войти</button>
   <button class="btn g" type="button" id="signup">Первый вход: создать аккаунт</button>
   <p class="muted" style="margin:0;font-size:13px">Только первый созданный аккаунт становится админом. Остальные не получат доступа.</p>
@@ -108,8 +109,8 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
   </form>
   <form id="pform" class="card" style="max-width:420px;display:grid;gap:12px;margin-top:16px">
     <h3 style="margin:0">Сменить пароль</h3>
-    <label>Новый пароль (минимум 6 символов)<input id="np" type="password" autocomplete="new-password" minlength="6" required></label>
-    <label>Повторите пароль<input id="np2" type="password" autocomplete="new-password" minlength="6" required></label>
+    <label class="pw">Новый пароль (минимум 6 символов)<input id="np" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" aria-label="Показать пароль"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+    <label class="pw">Повторите пароль<input id="np2" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" aria-label="Показать пароль"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
     <button class="btn" type="submit">Сменить пароль</button>
   </form>
 </section>
@@ -247,6 +248,7 @@ $('pform').addEventListener('submit',async e=>{e.preventDefault();
   if($('np').value!==$('np2').value){toast('Пароли не совпадают');return}
   const {error}=await sb.auth.updateUser({password:$('np').value});
   $('np').value='';$('np2').value='';toast(error?'Не удалось: '+error.message:'Пароль изменён',4000)});
+document.addEventListener('click',e=>{const b=e.target.closest('.eye');if(!b)return;const i=b.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');b.style.color=show?'var(--red)':''});
 drawFilter();
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('login').hidden===false&&location.hash.includes('access_token'))start()});
 start();
