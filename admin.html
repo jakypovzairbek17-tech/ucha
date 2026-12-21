@@ -106,6 +106,12 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
     <label>Бесплатная доставка от суммы, сом<input id="free" type="number" min="0" step="1" required></label>
     <button class="btn" type="submit">Сохранить</button>
   </form>
+  <form id="pform" class="card" style="max-width:420px;display:grid;gap:12px;margin-top:16px">
+    <h3 style="margin:0">Сменить пароль</h3>
+    <label>Новый пароль (минимум 6 символов)<input id="np" type="password" autocomplete="new-password" minlength="6" required></label>
+    <label>Повторите пароль<input id="np2" type="password" autocomplete="new-password" minlength="6" required></label>
+    <button class="btn" type="submit">Сменить пароль</button>
+  </form>
 </section>
 
 </main>
@@ -237,6 +243,10 @@ $('sform').addEventListener('submit',async e=>{e.preventDefault();
   const v={fee:Math.max(0,parseInt($('fee').value)||0),free_from:Math.max(0,parseInt($('free').value)||0)};
   const {error}=await sb.from('settings').upsert({key:'delivery',value:v});toast(error?'Не сохранилось':'Сохранено')});
 
+$('pform').addEventListener('submit',async e=>{e.preventDefault();
+  if($('np').value!==$('np2').value){toast('Пароли не совпадают');return}
+  const {error}=await sb.auth.updateUser({password:$('np').value});
+  $('np').value='';$('np2').value='';toast(error?'Не удалось: '+error.message:'Пароль изменён',4000)});
 drawFilter();
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('login').hidden===false&&location.hash.includes('access_token'))start()});
 start();
