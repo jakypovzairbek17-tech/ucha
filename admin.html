@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>УЧА — админ панель</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff2d1a;--yel:#ffd000;--bg:#f6f6f7;--card:#fff;--ink:#1d120e;--mut:#6f6763;--line:#e7e5e4;--ok:#1f9a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Rubik,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.w{max-width:1200px;margin:auto;padding:0 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.logo img{width:40px;height:40px;border-radius:50%;border:2px solid #fff}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:500}
+nav button[aria-pressed=true]{background:#fff;color:var(--red)}
+.badge{background:var(--yel);color:#1d120e;border-radius:99px;padding:0 7px;font-size:12px;font-weight:700;margin-left:4px}
+main{padding:20px 0 60px}
+h2{margin:0 0 14px;font-size:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.btn{border:0;border-radius:10px;min-height:42px;padding:0 16px;font-weight:700;background:var(--red);color:#fff}
+.btn.g{background:#eee;color:var(--ink)}.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.muted{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d120e;color:#fff;border-radius:12px;padding:12px 18px;z-index:20;display:none}
+#login{max-width:400px;margin:60px auto;display:grid;gap:12px}
+#login img{width:110px;justify-self:center;border-radius:50%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="logo"><img src="logo-s.jpg" alt="">УЧА · админ</div>
+  <nav id="nav" hidden>
+    <button data-t="orders" aria-pressed="true">Заказы <span class="badge" id="newCnt" hidden>0</span></button>
+    <button data-t="menu" aria-pressed="false">Меню</button>
+    <button data-t="settings" aria-pressed="false">Настройки</button>
+    <button id="logout">Выйти</button>
+  </nav>
+</div></header>
+
+<main class="w">
+
+<form id="login" class="card">
+  <img src="logo.jpg" alt="Логотип УЧА">
+  <h2 style="text-align:center">Вход в админ панель</h2>
+  <label>Электронная почта<input id="email" type="email" autocomplete="username" required></label>
+  <label>Пароль<input id="pass" type="password" autocomplete="current-password" required minlength="6"></label>
+  <button class="btn" type="submit">Войти</button>
+  <button class="btn g" type="button" id="signup">Первый вход: создать аккаунт</button>
+  <p class="muted" style="margin:0;font-size:13px">Только первый созданный аккаунт становится админом. Остальные не получат доступа.</p>
+  <p id="lmsg" style="margin:0"></p>
+</form>
+
+<style>
+.ofilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ofilter button{border:1px solid var(--line);background:#fff;border-radius:99px;min-height:38px;padding:0 14px}
+.ofilter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ord{display:grid;gap:8px;border-left:6px solid var(--line)}
+.ord.s-new{border-left-color:var(--red);box-shadow:0 0 0 2px rgba(255,45,26,.15)}
+.ord.s-cooking{border-left-color:var(--yel)}.ord.s-onway{border-left-color:#2a6fd6}.ord.s-done{border-left-color:var(--ok);opacity:.8}.ord.s-cancelled{opacity:.5}
+.ord h3{margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.ord ul{margin:0;padding-left:18px}
+.ord .tot{font-weight:900;font-size:18px}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.st button{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.st button[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<section id="t-orders" hidden>
+  <div class="row" style="justify-content:space-between"><h2>Заказы</h2><span class="muted" id="live">Обновляется автоматически</span></div>
+  <div class="ofilter" id="ofilter"></div>
+  <div class="olist" id="olist"></div>
+</section>
+
+<style>
+.mcat{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mcat h3{margin:0;font-size:20px}
+.mrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;margin-bottom:10px}
+.mrow.off{opacity:.55}
+.ph{width:96px;height:96px;border-radius:12px;background:#fff4d6 center/cover;display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center;border:1px dashed #e0c98a;cursor:pointer;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.mf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mf .w2{grid-column:span 2}
+@media(max-width:700px){.mf{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow{grid-template-columns:72px minmax(0,1fr)}.ph{width:72px;height:72px}}
+</style>
+<section id="t-menu" hidden>
+  <div class="row" style="justify-content:space-between"><h2>Меню</h2><span class="muted">Нажмите на фото, чтобы загрузить своё</span></div>
+  <div id="mlist"></div>
+</section>
+
+<section id="t-settings" hidden>
+  <h2>Настройки</h2>
+  <form id="sform" class="card" style="max-width:420px;display:grid;gap:12px">
+    <label>Стоимость доставки, сом<input id="fee" type="number" min="0" step="1" required></label>
+    <label>Бесплатная доставка от суммы, сом<input id="free" type="number" min="0" step="1" required></label>
+    <button class="btn" type="submit">Сохранить</button>
+  </form>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.js"></script>
+<script>
+{
+const sb=supabase.createClient('https://lhjqrrpxsnnahdvdstxe.supabase.co','sb_publishable_ssbe8dqMqujlYuzwC2S5zw_eP_4DVAm');
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=(t,ms=2500)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)};
+const CATS=[['combo','Комбо'],['burger','Бургеры'],['pizza','Пицца'],['sushi','Суши и роллы'],['wings','Крылышки'],['shaurma','Шаурма'],['fri','Закуски'],['sauce','Соусы и добавки'],['drink','Напитки']];
+const TAGS=[['','Без метки'],['hit','Хит'],['hot','Острое'],['best','Выгодно'],['new','Новинка']];
+const ST=[['new','Новый'],['cooking','Готовится'],['onway','В пути'],['done','Выполнен'],['cancelled','Отменён']];
+const PAY={cash:'Наличными',card:'Картой',qr:'QR'},BR={osh:'Ош, Отуз-Адыр',kur:'Куршаб'};
+let orders=[],menu=[],filter='active',tab='orders',chan=null,timer=null;
+
+/* auth */
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){showLogin();return}
+  const {data,error}=await sb.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(error||!data){showLogin('У этого аккаунта нет доступа к админ панели.');await sb.auth.signOut();return}
+  $('login').hidden=true;$('nav').hidden=false;show(tab);loadOrders();loadMenu();loadSettings();listen();
+}
+function showLogin(msg){$('login').hidden=false;$('nav').hidden=true;['orders','menu','settings'].forEach(t=>$('t-'+t).hidden=true);$('lmsg').textContent=msg||''}
+$('login').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='Входим…';
+  const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
+  if(error){$('lmsg').textContent=error.message.includes('confirm')?'Подтвердите почту: откройте письмо от Supabase и нажмите ссылку.':'Неверная почта или пароль.';return}
+  $('pass').value='';start()});
+$('signup').onclick=async()=>{const email=$('email').value.trim(),password=$('pass').value;
+  if(!email||password.length<6){$('lmsg').textContent='Введите почту и пароль (минимум 6 символов).';return}
+  $('lmsg').textContent='Создаём аккаунт…';
+  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href}});
+  if(error){$('lmsg').textContent='Ошибка: '+error.message;return}
+  if(data.session){$('pass').value='';start()}else $('lmsg').textContent='Готово! Мы отправили письмо на '+email+'. Откройте его, нажмите ссылку, потом войдите здесь.'};
+$('logout').onclick=async()=>{await sb.auth.signOut();chan&&sb.removeChannel(chan);clearInterval(timer);showLogin()};
+
+/* tabs */
+function show(t){tab=t;document.querySelectorAll('#nav [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));['orders','menu','settings'].forEach(x=>$('t-'+x).hidden=x!==t)}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)});
+
+/* orders */
+const FILT=[['active','Активные'],['new','Новые'],['cooking','Готовятся'],['onway','В пути'],['done','Выполнены'],['cancelled','Отменены'],['all','Все']];
+function drawFilter(){$('ofilter').innerHTML=FILT.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('')}
+$('ofilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;drawFilter();drawOrders()}});
+async function loadOrders(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(300);if(error){toast('Не удалось загрузить заказы');return}orders=data;drawOrders()}
+const fmt=n=>(n??0).toLocaleString('ru-RU')+' с';
+const time=t=>{const d=new Date(t);return d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+function drawOrders(){
+  const n=orders.filter(o=>o.status==='new').length;$('newCnt').hidden=!n;$('newCnt').textContent=n;document.title=(n?`(${n}) `:'')+'УЧА — админ панель';
+  const list=orders.filter(o=>filter==='all'||(filter==='active'?['new','cooking','onway'].includes(o.status):o.status===filter));
+  $('olist').innerHTML=list.length?list.map(o=>`<article class="card ord s-${esc(o.status)}">
+    <h3><span>№ ${esc(o.id)}</span><span class="muted" style="font-size:14px;font-weight:400">${esc(time(o.created_at))}</span></h3>
+    <div><b>${esc(o.name)}</b> · <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}">${esc(o.phone)}</a></div>
+    <div>${o.mode==='pick'?'Самовывоз':'Доставка: '+esc(o.address)} · ${esc(BR[o.branch]||o.branch||'')} · ${esc(PAY[o.pay]||o.pay||'')}</div>
+    ${o.comment?`<div class="muted">«${esc(o.comment)}»</div>`:''}
+    <ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} × ${esc(i.qty)} — ${fmt(i.price*i.qty)}</li>`).join('')}</ul>
+    <div class="muted">Сумма ${fmt(o.subtotal)} · доставка ${o.delivery?fmt(o.delivery):'бесплатно'}</div>
+    <div class="tot">Итого: ${fmt(o.total)}</div>
+    <div class="st">${ST.map(([k,l])=>`<button data-o="${esc(o.id)}" data-s="${k}" aria-pressed="${o.status===k}">${l}</button>`).join('')}</div>
+  </article>`).join(''):'<p class="muted">Здесь пока нет заказов.</p>';
+}
+$('olist').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b)return;
+  const id=+b.dataset.o,s=b.dataset.s;const o=orders.find(x=>x.id===id);const prev=o.status;o.status=s;drawOrders();
+  const {error}=await sb.from('orders').update({status:s}).eq('id',id);if(error){o.status=prev;drawOrders();toast('Не сохранилось, попробуйте ещё раз')}});
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+function listen(){
+  chan=sb.channel('orders').on('postgres_changes',{event:'*',schema:'public',table:'orders'},p=>{
+    if(p.eventType==='INSERT'){if(!orders.some(o=>o.id===p.new.id)){orders.unshift(p.new);beep();toast('Новый заказ № '+p.new.id,5000)}}
+    else if(p.eventType==='UPDATE'){const i=orders.findIndex(o=>o.id===p.new.id);if(i>-1)orders[i]=p.new}
+    else if(p.eventType==='DELETE'){orders=orders.filter(o=>o.id!==p.old.id)}
+    drawOrders()}).subscribe();
+  clearInterval(timer);timer=setInterval(loadOrders,30000);
+}
+
+/* menu */
+async function loadMenu(){const {data,error}=await sb.from('menu_items').select('*').order('sort');if(error){toast('Не удалось загрузить меню');return}menu=data;drawMenu()}
+const opt=(arr,v)=>arr.map(([k,l])=>`<option value="${k}"${(v||'')===k?' selected':''}>${l}</option>`).join('');
+function row(m){return `<div class="card mrow${m.active?'':' off'}" data-id="${esc(m.id)}">
+  <div class="ph" data-ph title="Загрузить фото">${m.image_url?`<img src="${esc(m.image_url)}" alt="">`:'Нажмите,<br>чтобы<br>добавить<br>фото'}</div>
+  <div class="mf">
+    <label class="w2">Название (рус)<input data-k="name_ru" value="${esc(m.name_ru)}"></label>
+    <label class="w2">Аталышы (кыр)<input data-k="name_ky" value="${esc(m.name_ky)}"></label>
+    <label class="w2">Описание (рус)<input data-k="desc_ru" value="${esc(m.desc_ru)}"></label>
+    <label class="w2">Сүрөттөмө (кыр)<input data-k="desc_ky" value="${esc(m.desc_ky)}"></label>
+    <label>Цена, сом<input data-k="price" type="number" min="0" step="1" value="${esc(m.price)}"></label>
+    <label>Метка<select data-k="tag">${opt(TAGS,m.tag)}</select></label>
+    <label>Категория<select data-k="cat">${opt(CATS,m.cat)}</select></label>
+    <label>В меню<select data-k="active"><option value="1"${m.active?' selected':''}>Показывать</option><option value="0"${m.active?'':' selected'}>Скрыть</option></select></label>
+    <div class="row w2"><button class="btn ok" data-save>Сохранить</button>${m.image_url?'<button class="btn g" data-nophoto>Убрать фото</button>':''}<button class="btn g" data-del>Удалить</button></div>
+  </div></div>`}
+function drawMenu(){$('mlist').innerHTML=CATS.map(([k,l])=>`<div class="mcat"><h3>${l}</h3><button class="btn g" data-add="${k}">+ Добавить блюдо</button></div>${menu.filter(m=>m.cat===k).map(row).join('')||'<p class="muted">Пусто</p>'}`).join('')}
+let upId=null;
+$('mlist').addEventListener('click',async e=>{
+  const add=e.target.closest('[data-add]');
+  if(add){const cat=add.dataset.add,id=cat.slice(0,2)+Date.now().toString(36);const max=Math.max(0,...menu.filter(m=>m.cat===cat).map(m=>m.sort||0));
+    const item={id,cat,name_ru:'Новое блюдо',name_ky:'Жаңы тамак',desc_ru:'',desc_ky:'',price:0,sort:max+1,active:false};
+    const {error}=await sb.from('menu_items').insert(item);if(error){toast('Не удалось добавить');return}
+    menu.push(item);drawMenu();document.querySelector(`[data-id="${id}"] input`)?.focus();toast('Добавлено. Заполните и выберите «Показывать».',4000);return}
+  const r=e.target.closest('.mrow');if(!r)return;const id=r.dataset.id,m=menu.find(x=>x.id===id);
+  if(e.target.closest('[data-ph]')){upId=id;$('file').value='';$('file').click();return}
+  if(e.target.closest('[data-save]')){
+    const p={};r.querySelectorAll('[data-k]').forEach(i=>{p[i.dataset.k]=i.value});
+    p.price=Math.max(0,parseInt(p.price)||0);p.active=p.active==='1';p.tag=p.tag||null;p.updated_at=new Date().toISOString();
+    if(!p.name_ru.trim()){toast('Введите название');return}
+    const {error}=await sb.from('menu_items').update(p).eq('id',id);if(error){toast('Не сохранилось');return}
+    Object.assign(m,p);drawMenu();toast('Сохранено');return}
+  if(e.target.closest('[data-nophoto]')){const {error}=await sb.from('menu_items').update({image_url:null}).eq('id',id);if(!error){m.image_url=null;drawMenu();toast('Фото убрано')}return}
+  if(e.target.closest('[data-del]')){const b=e.target.closest('[data-del]');
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Точно удалить?';b.style.background='var(--red)';b.style.color='#fff';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Удалить';b.style.cssText=''}},4000);return}
+    const {error}=await sb.from('menu_items').delete().eq('id',id);if(error){toast('Не удалось удалить');return}
+    menu=menu.filter(x=>x.id!==id);drawMenu();toast('Удалено')}
+});
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+$('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f||!upId)return;const id=upId,m=menu.find(x=>x.id===id);
+  toast('Загружаем фото…',10000);
+  try{const blob=await shrink(f);const path=`${id}-${Date.now()}.jpg`;
+    const {error}=await sb.storage.from('menu').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(error)throw error;
+    const url=sb.storage.from('menu').getPublicUrl(path).data.publicUrl;
+    const {error:e2}=await sb.from('menu_items').update({image_url:url}).eq('id',id);if(e2)throw e2;
+    m.image_url=url;drawMenu();toast('Фото добавлено')}catch(e){toast('Не удалось загрузить фото')}});
+
+/* settings */
+async function loadSettings(){const {data}=await sb.from('settings').select('*').eq('key','delivery').maybeSingle();if(data){$('fee').value=data.value.fee;$('free').value=data.value.free_from}}
+$('sform').addEventListener('submit',async e=>{e.preventDefault();
+  const v={fee:Math.max(0,parseInt($('fee').value)||0),free_from:Math.max(0,parseInt($('free').value)||0)};
+  const {error}=await sb.from('settings').upsert({key:'delivery',value:v});toast(error?'Не сохранилось':'Сохранено')});
+
+drawFilter();
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('login').hidden===false&&location.hash.includes('access_token'))start()});
+start();
+}
+</script>
+</body>
+</html>
