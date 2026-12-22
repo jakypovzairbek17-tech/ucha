@@ -420,6 +420,7 @@ function row(m){return `<div class="card mrow${m.active?'':' off'}" data-id="${e
     <label class="w2">Аталышы (кыр)<input data-k="name_ky" value="${esc(m.name_ky)}"></label>
     <label class="w2">Описание (рус)<input data-k="desc_ru" value="${esc(m.desc_ru)}"></label>
     <label class="w2">Сүрөттөмө (кыр)<input data-k="desc_ky" value="${esc(m.desc_ky)}"></label>
+    <label>Вес / объём<input data-k="weight" value="${esc(m.weight||'')}" placeholder="350 г"></label>
     <label>Цена, сом<input data-k="price" type="number" min="0" step="1" value="${esc(m.price)}"></label>
     <label>Метка<select data-k="tag">${opt(TAGS,m.tag)}</select></label>
     <label>Категория<select data-k="cat">${opt(CATS,m.cat)}</select></label>
@@ -440,7 +441,7 @@ $('mlist').addEventListener('click',async e=>{
   const r=e.target.closest('.mrow');if(!r)return;const id=r.dataset.id,m=menu.find(x=>x.id===id);
   if(e.target.closest('[data-ph]')){upId=id;$('file').value='';$('file').click();return}
   if(e.target.closest('[data-save]')){const p={};r.querySelectorAll('[data-k]').forEach(i=>{p[i.dataset.k]=i.value});
-    p.price=Math.max(0,parseInt(p.price)||0);p.active=p.active==='1';p.tag=p.tag||null;p.updated_at=new Date().toISOString();
+    p.price=Math.max(0,parseInt(p.price)||0);p.weight=(p.weight||'').trim()||null;p.active=p.active==='1';p.tag=p.tag||null;p.updated_at=new Date().toISOString();
     if(!p.name_ru.trim()){toast('Введите название');return}
     const {error}=await sb.from('menu_items').update(p).eq('id',id);if(error){toast('Не сохранилось');return}
     Object.assign(m,p);drawMenu();toast('Сохранено');return}

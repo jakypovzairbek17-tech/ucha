@@ -169,7 +169,7 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 .add:active,.btn:active,.cartbtn:active,.go:active,.step button:active,.cats a:active{transform:scale(.96);box-shadow:0 0 0 4px rgba(255,208,0,.35),0 0 24px rgba(255,208,0,.6)}
 .add,.btn,.cartbtn,.go,.cats a{transition:transform .12s,box-shadow .25s,background .2s}
 .add:hover,.btn:hover,.cartbtn:hover,.go:hover{box-shadow:0 6px 20px rgba(255,120,0,.3)}
-@media(max-width:600px){.sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sec .item{padding:0 0 10px;border-radius:18px}.sec .item>h3,.sec .item>p,.sec .item>.ft{margin-left:10px!important;margin-right:10px!important}.sec .pic{border-radius:17px 17px 0 0}.item::before{border-radius:21px}.item::after{border-radius:18px}.sec .item h3{font-size:15px;margin-top:4px}.sec .item p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sec .ft{flex-direction:column;align-items:stretch;gap:6px}.sec .price{font-size:17px}.sec .add{min-height:40px;padding:0 8px;font-size:14px}.step{justify-content:space-between}.tag{font-size:11px;top:6px;left:6px}.stamp{width:30px;height:30px;top:6px;right:6px}#sections .sec h2{font-size:24px}.pr{gap:8px}.pr div{padding:12px 14px}.mph{display:grid!important}}
+@media(max-width:600px){.sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sec .item{padding:0 0 10px;border-radius:18px}.sec .item>h3,.sec .item>p,.sec .item>.ft,.sec .wt{margin-left:10px!important;margin-right:10px!important}.sec .pic{border-radius:17px 17px 0 0}.item::before{border-radius:21px}.item::after{border-radius:18px}.sec .item h3{font-size:15px;margin-top:4px}.sec .item p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sec .ft{flex-direction:column;align-items:stretch;gap:6px}.sec .price{font-size:17px}.sec .add{min-height:40px;padding:0 8px;font-size:14px}.step{justify-content:space-between}.tag{font-size:11px;top:6px;left:6px}.stamp{width:30px;height:30px;top:6px;right:6px}#sections .sec h2{font-size:24px}.pr{gap:8px}.pr div{padding:12px 14px}.mph{display:grid!important}}
 .mph{display:none;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;margin-left:auto}
 .mph+.cartbtn{margin-left:8px!important}
 .party{position:absolute!important;inset:0;pointer-events:none;z-index:3!important;display:grid;place-items:center}
@@ -194,6 +194,7 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 16px var(--sh);padding:0 0 14px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
 .item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.wt{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin:4px 14px 0;font-size:13px;font-weight:600;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px}.wt svg{width:14px;height:14px}
 .item>h3,.item>p,.item>.ft{margin-left:14px;margin-right:14px}
 .pic{background:radial-gradient(circle at 50% 45%,var(--glow) 0,var(--soft) 70%);border-radius:21px 21px 0 0;aspect-ratio:16/11;display:grid;place-items:center;position:relative}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
@@ -361,19 +362,19 @@ let menu=[
 {id:'b2',c:'burger',n:['Двойной Уча','Кош Уча'],d:['Две котлеты, два сыра, бекон, карамелизированный лук','Эки котлет, эки сыр, бекон, карамелденген пияз'],p:420},
 {id:'b3',c:'burger',n:['Чикен Уча','Чикен Уча'],d:['Хрустящее куриное филе, салат, чесночный соус','Кытырак тоок филеси, салат, сарымсак соусу'],p:260},
 {id:'b4',c:'burger',n:['Острый Уча','Ачуу Уча'],d:['Халапеньо, острый соус, сыр пеппер-джек','Халапеньо, ачуу соус, пеппер-джек сыры'],p:320,t:'hot'},
-{id:'s4',c:'shaurma',n:['Уча шаурма','Уча шаурма'],d:['Фирменная: курица и говядина, фри внутри, сыр, фирменный соус Уча','Фирмалык: тоок жана уй эти, ичинде фри, сыр, Уча фирмалык соусу'],p:320,t:'hit'},
-{id:'s5',c:'shaurma',n:['Уча шаурма сырная','Уча сыр шаурма'],d:['Двойной сыр, курица, халапеньо, сырный соус','Кош сыр, тоок, халапеньо, сыр соусу'],p:340,t:'new'},
-{id:'s6',c:'shaurma',n:['Уча шаурма в тарелке','Тарелкадагы Уча шаурма'],d:['Мясо, фри, овощи, лаваш и соусы — на тарелке','Эт, фри, жашылча, лаваш жана соустар — тарелкада'],p:380},
-{id:'s7',c:'shaurma',n:['Уча шаурма мини','Уча мини шаурма'],d:['Небольшая порция для перекуса','Жеңил тамактануу үчүн кичине порция'],p:180},
-{id:'s1',c:'shaurma',n:['Шаурма с курицей','Тоок шаурма'],d:['Курица, свежие овощи, белый соус, лаваш','Тоок эти, жашылча, ак соус, лаваш'],p:230,t:'hit'},
-{id:'s2',c:'shaurma',n:['Шаурма с говядиной','Уй эти шаурма'],d:['Говядина, фри внутри, томат, красный соус','Уй эти, ичинде фри, помидор, кызыл соус'],p:270},
-{id:'s3',c:'shaurma',n:['Шаурма XL','Шаурма XL'],d:['Двойное мясо, сыр, два соуса — для большого голода','Кош эт, сыр, эки соус — чоң ачкалык үчүн'],p:350,t:'new'},
-{id:'k1',i:'combo',c:'combo',n:['Комбо Классик','Комбо Классик'],d:['Уча Классик + фри + напиток 0,5 л','Уча Классик + фри + 0,5 л суусундук'],p:450,t:'best'},
-{id:'k2',i:'shaurma',c:'combo',n:['Комбо Шаурма','Комбо Шаурма'],d:['Шаурма с курицей + фри + напиток 0,5 л','Тоок шаурма + фри + 0,5 л суусундук'],p:390},
-{id:'k4',i:'pizza',c:'combo',n:['Комбо Пицца','Комбо Пицца'],d:['Пицца Пепперони 30 см + 6 крылышек + кола 1 л','Пепперони пицца 30 см + 6 канат + 1 л кола'],p:990,t:'best'},
-{id:'k5',i:'sushi',c:'combo',n:['Суши сет + ролл','Суши сет + ролл'],d:['Сет «Уча» 24 шт + Филадельфия 8 шт','«Уча» сети 24 даана + Филадельфия 8 даана'],p:1690},
-{id:'k6',i:'pizza',c:'combo',n:['Семейное комбо','Үй-бүлөлүк комбо'],d:['2 пиццы 30 см, 12 крылышек, 2 фри, кола 1,5 л','2 пицца 30 см, 12 канат, 2 фри, 1,5 л кола'],p:2290,t:'hit'},
-{id:'k10',i:'wings',c:'combo',n:['Комбо Крылышки','Канат комбо'],d:['12 крылышек + большая фри + 2 соуса + фанта 1 л','12 канат + чоң фри + 2 соус + 1 л фанта'],p:850},
+{id:'s4',w:'400 г',c:'shaurma',n:['Уча шаурма','Уча шаурма'],d:['Фирменная: курица и говядина, фри внутри, сыр, фирменный соус Уча','Фирмалык: тоок жана уй эти, ичинде фри, сыр, Уча фирмалык соусу'],p:320,t:'hit'},
+{id:'s5',w:'420 г',c:'shaurma',n:['Уча шаурма сырная','Уча сыр шаурма'],d:['Двойной сыр, курица, халапеньо, сырный соус','Кош сыр, тоок, халапеньо, сыр соусу'],p:340,t:'new'},
+{id:'s6',w:'500 г',c:'shaurma',n:['Уча шаурма в тарелке','Тарелкадагы Уча шаурма'],d:['Мясо, фри, овощи, лаваш и соусы — на тарелке','Эт, фри, жашылча, лаваш жана соустар — тарелкада'],p:380},
+{id:'s7',w:'220 г',c:'shaurma',n:['Уча шаурма мини','Уча мини шаурма'],d:['Небольшая порция для перекуса','Жеңил тамактануу үчүн кичине порция'],p:180},
+{id:'s1',w:'350 г',c:'shaurma',n:['Шаурма с курицей','Тоок шаурма'],d:['Курица, свежие овощи, белый соус, лаваш','Тоок эти, жашылча, ак соус, лаваш'],p:230,t:'hit'},
+{id:'s2',w:'380 г',c:'shaurma',n:['Шаурма с говядиной','Уй эти шаурма'],d:['Говядина, фри внутри, томат, красный соус','Уй эти, ичинде фри, помидор, кызыл соус'],p:270},
+{id:'s3',w:'550 г',c:'shaurma',n:['Шаурма XL','Шаурма XL'],d:['Двойное мясо, сыр, два соуса — для большого голода','Кош эт, сыр, эки соус — чоң ачкалык үчүн'],p:350,t:'new'},
+{id:'k1',w:'650 г',i:'combo',c:'combo',n:['Комбо Классик','Комбо Классик'],d:['Уча Классик + фри + напиток 0,5 л','Уча Классик + фри + 0,5 л суусундук'],p:450,t:'best'},
+{id:'k2',w:'600 г',i:'shaurma',c:'combo',n:['Комбо Шаурма','Комбо Шаурма'],d:['Шаурма с курицей + фри + напиток 0,5 л','Тоок шаурма + фри + 0,5 л суусундук'],p:390},
+{id:'k4',w:'1 300 г',i:'pizza',c:'combo',n:['Комбо Пицца','Комбо Пицца'],d:['Пицца Пепперони 30 см + 6 крылышек + кола 1 л','Пепперони пицца 30 см + 6 канат + 1 л кола'],p:990,t:'best'},
+{id:'k5',w:'1 100 г',i:'sushi',c:'combo',n:['Суши сет + ролл','Суши сет + ролл'],d:['Сет «Уча» 24 шт + Филадельфия 8 шт','«Уча» сети 24 даана + Филадельфия 8 даана'],p:1690},
+{id:'k6',w:'2 900 г',i:'pizza',c:'combo',n:['Семейное комбо','Үй-бүлөлүк комбо'],d:['2 пиццы 30 см, 12 крылышек, 2 фри, кола 1,5 л','2 пицца 30 см, 12 канат, 2 фри, 1,5 л кола'],p:2290,t:'hit'},
+{id:'k10',w:'1 100 г',i:'wings',c:'combo',n:['Комбо Крылышки','Канат комбо'],d:['12 крылышек + большая фри + 2 соуса + фанта 1 л','12 канат + чоң фри + 2 соус + 1 л фанта'],p:850},
 {id:'z1',c:'pizza',n:['Пепперони','Пепперони'],d:['Пепперони, моцарелла, томатный соус · 30 см','Пепперони, моцарелла, томат соусу · 30 см'],p:590,t:'hit'},
 {id:'z2',c:'pizza',n:['Маргарита','Маргарита'],d:['Моцарелла, томаты, базилик · 30 см','Моцарелла, помидор, райхан · 30 см'],p:490},
 {id:'z3',c:'pizza',n:['Четыре сыра','Төрт сыр'],d:['Моцарелла, чеддер, пармезан, дор блю · 30 см','Моцарелла, чеддер, пармезан, дор блю · 30 см'],p:650},
@@ -419,7 +420,7 @@ const save=()=>{try{localStorage.setItem('ucha-cart',JSON.stringify(cart));local
 const fmt=n=>n.toLocaleString('ru-RU')+' с';
 const ctl=m=>cart[m.id]>0?`<div class="step"><button data-dec="${m.id}" aria-label="−">−</button><b>${cart[m.id]}</b><button data-inc="${m.id}" aria-label="+">+</button></div>`:`<button class="add" data-add="${m.id}">${T[L].add}</button>`;
 function drawCats(){$('cats').innerHTML=cats.map(([k,n])=>`<a href="#c-${k}" data-c="${k}">${n[li()]}</a>`).join('')}
-function drawMenu(){$('sections').innerHTML=cats.map(([k,n])=>`<section class="sec" id="c-${k}"><h2>${n[li()]}</h2><div class="grid">${menu.filter(m=>m.c===k).map(m=>`<article class="item${cart[m.id]>0?' in':''}" data-id="${m.id}"><div class="pic">${m.img?`<img class="photo" src="${esc(m.img)}" alt="" loading="lazy">`:(ic[m.i||m.c]||ic.burger)}<img class="stamp" src="logo-s.jpg" alt=""><span class="burst"><img src="logo.jpg" alt=""></span>${m.t&&T[L][m.t]?`<span class="tag${m.t==='best'?' y':m.t==='new'?' n':''}">${T[L][m.t]}</span>`:''}</div><h3>${esc(m.n[li()])}</h3><p>${esc(m.d[li()])}</p><div class="ft"><span class="price">${fmt(m.p)}</span>${ctl(m)}</div></article>`).join('')}</div></section>`).join('');obs()}
+function drawMenu(){$('sections').innerHTML=cats.map(([k,n])=>`<section class="sec" id="c-${k}"><h2>${n[li()]}</h2><div class="grid">${menu.filter(m=>m.c===k).map(m=>`<article class="item${cart[m.id]>0?' in':''}" data-id="${m.id}"><div class="pic">${m.img?`<img class="photo" src="${esc(m.img)}" alt="" loading="lazy">`:(ic[m.i||m.c]||ic.burger)}<img class="stamp" src="logo-s.jpg" alt=""><span class="burst"><img src="logo.jpg" alt=""></span>${m.t&&T[L][m.t]?`<span class="tag${m.t==='best'?' y':m.t==='new'?' n':''}">${T[L][m.t]}</span>`:''}</div><h3>${esc(m.n[li()])}</h3>${m.w?`<span class="wt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l2 13H4z"/><circle cx="12" cy="5" r="2"/></svg>${esc(m.w)}</span>`:''}<p>${esc(m.d[li()])}</p><div class="ft"><span class="price">${fmt(m.p)}</span>${ctl(m)}</div></article>`).join('')}</div></section>`).join('');obs()}
 function drawCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&menu.some(m=>m.id===k));
   let sum=0,n=0;
@@ -499,7 +500,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.add,.btn,
 lang();mark();
 (async()=>{try{
   const [m,st]=await Promise.all([fetch(SB+'/rest/v1/menu_items?select=*&active=eq.true&order=sort',{headers:H}).then(r=>r.ok?r.json():Promise.reject(r.status)),fetch(SB+'/rest/v1/settings?select=*',{headers:H}).then(r=>r.ok?r.json():[])]);
-  if(Array.isArray(m)&&m.length){menu=m.map(x=>({id:x.id,c:x.cat,i:x.icon,n:[x.name_ru,x.name_ky||x.name_ru],d:[x.desc_ru||'',x.desc_ky||x.desc_ru||''],p:x.price,t:x.tag||undefined,img:/^https:\/\//.test(x.image_url||'')?x.image_url:null}));for(const k in cart)if(!menu.some(x=>x.id===k))delete cart[k]}
+  if(Array.isArray(m)&&m.length){menu=m.map(x=>({id:x.id,c:x.cat,i:x.icon,n:[x.name_ru,x.name_ky||x.name_ru],d:[x.desc_ru||'',x.desc_ky||x.desc_ru||''],p:x.price,t:x.tag||undefined,w:x.weight||null,img:/^https:\/\//.test(x.image_url||'')?x.image_url:null}));for(const k in cart)if(!menu.some(x=>x.id===k))delete cart[k]}
   const d=st.find(x=>x.key==='delivery');if(d){FEE=+d.value.fee||FEE;FREE=+d.value.free_from||FREE}
   $('rFee').textContent=FEE+' с';$('rFree').textContent=FREE+' с';
   lang();
