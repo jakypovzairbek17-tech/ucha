@@ -183,6 +183,10 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 .item.lit.boom{animation:boom .55s cubic-bezier(.3,1.6,.5,1),glowc 1.3s ease-out,shift 3s ease infinite}
 @keyframes shift{0%,100%{background-position:0 0}50%{background-position:100% 100%}}
 .sec{overflow:visible}
+.pic.dr{aspect-ratio:1/1!important;overflow:hidden;background:#fff}
+.pic.dr .photo{object-fit:contain;padding:8px 0}
+.pic.dr .bk{position:absolute;inset:-20px;background:#fff center/cover;filter:blur(18px);opacity:.55}
+.vol{position:absolute;right:10px;bottom:10px;background:var(--red);color:#fff;font-size:18px;font-weight:900;border-radius:12px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .cats{position:sticky;top:68px;z-index:12;background:var(--bg);padding:12px 0;margin-top:20px;border-bottom:1px solid var(--line)}
 .cats .w{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--strip);border-radius:16px;padding:6px;max-width:1240px}
 .cats{padding:10px 16px!important}
@@ -259,7 +263,7 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
     <div><h3 data-i="fTime">Время работы</h3><p data-i="fTimeV">Ежедневно 10:00 — 03:00</p></div>
     <div><h3 data-i="fCont">Контакты</h3><p><a href="tel:+996558212000">+996 558 212 000</a><br><a href="https://instagram.com/ucha.fast.food">@ucha.fast.food</a></p></div>
   </div>
-  <div class="w foot">© 2026 УЧА</div>
+  <div class="w foot">© 2026 УЧА · Фото: <a href="https://unsplash.com" rel="noopener">Unsplash</a>, <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA</a>)</div>
 </footer>
 
 <style>
@@ -362,7 +366,7 @@ let menu=[
 {id:'b2',c:'burger',n:['Двойной Уча','Кош Уча'],d:['Две котлеты, два сыра, бекон, карамелизированный лук','Эки котлет, эки сыр, бекон, карамелденген пияз'],p:420},
 {id:'b3',c:'burger',n:['Чикен Уча','Чикен Уча'],d:['Хрустящее куриное филе, салат, чесночный соус','Кытырак тоок филеси, салат, сарымсак соусу'],p:260},
 {id:'b4',c:'burger',n:['Острый Уча','Ачуу Уча'],d:['Халапеньо, острый соус, сыр пеппер-джек','Халапеньо, ачуу соус, пеппер-джек сыры'],p:320,t:'hot'},
-{id:'s4',w:'400 г',c:'shaurma',n:['Уча шаурма','Уча шаурма'],d:['Фирменная: курица и говядина, фри внутри, сыр, фирменный соус Уча','Фирмалык: тоок жана уй эти, ичинде фри, сыр, Уча фирмалык соусу'],p:320,t:'hit'},
+{id:'s4',w:'420 г',c:'shaurma',n:['Уча шаурма','Уча шаурма'],d:['Фирменная: курица и говядина, фри внутри, сыр, фирменный соус Уча','Фирмалык: тоок жана уй эти, ичинде фри, сыр, Уча фирмалык соусу'],p:320,t:'hit'},
 {id:'s5',w:'420 г',c:'shaurma',n:['Уча шаурма сырная','Уча сыр шаурма'],d:['Двойной сыр, курица, халапеньо, сырный соус','Кош сыр, тоок, халапеньо, сыр соусу'],p:340,t:'new'},
 {id:'s6',w:'500 г',c:'shaurma',n:['Уча шаурма в тарелке','Тарелкадагы Уча шаурма'],d:['Мясо, фри, овощи, лаваш и соусы — на тарелке','Эт, фри, жашылча, лаваш жана соустар — тарелкада'],p:380},
 {id:'s7',w:'220 г',c:'shaurma',n:['Уча шаурма мини','Уча мини шаурма'],d:['Небольшая порция для перекуса','Жеңил тамактануу үчүн кичине порция'],p:180},
@@ -420,7 +424,7 @@ const save=()=>{try{localStorage.setItem('ucha-cart',JSON.stringify(cart));local
 const fmt=n=>n.toLocaleString('ru-RU')+' с';
 const ctl=m=>cart[m.id]>0?`<div class="step"><button data-dec="${m.id}" aria-label="−">−</button><b>${cart[m.id]}</b><button data-inc="${m.id}" aria-label="+">+</button></div>`:`<button class="add" data-add="${m.id}">${T[L].add}</button>`;
 function drawCats(){$('cats').innerHTML=cats.map(([k,n])=>`<a href="#c-${k}" data-c="${k}">${n[li()]}</a>`).join('')}
-function drawMenu(){$('sections').innerHTML=cats.map(([k,n])=>`<section class="sec" id="c-${k}"><h2>${n[li()]}</h2><div class="grid">${menu.filter(m=>m.c===k).map(m=>`<article class="item${cart[m.id]>0?' in':''}" data-id="${m.id}"><div class="pic">${m.img?`<img class="photo" src="${esc(m.img)}" alt="" loading="lazy">`:(ic[m.i||m.c]||ic.burger)}<img class="stamp" src="logo-s.jpg" alt=""><span class="burst"><img src="logo.jpg" alt=""></span>${m.t&&T[L][m.t]?`<span class="tag${m.t==='best'?' y':m.t==='new'?' n':''}">${T[L][m.t]}</span>`:''}</div><h3>${esc(m.n[li()])}</h3>${m.w?`<span class="wt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l2 13H4z"/><circle cx="12" cy="5" r="2"/></svg>${esc(m.w)}</span>`:''}<p>${esc(m.d[li()])}</p><div class="ft"><span class="price">${fmt(m.p)}</span>${ctl(m)}</div></article>`).join('')}</div></section>`).join('');obs()}
+function drawMenu(){$('sections').innerHTML=cats.map(([k,n])=>`<section class="sec" id="c-${k}"><h2>${n[li()]}</h2><div class="grid">${menu.filter(m=>m.c===k).map(m=>`<article class="item${cart[m.id]>0?' in':''}" data-id="${m.id}"><div class="pic${m.c==='drink'?' dr':''}">${m.img?`${m.c==='drink'?`<i class="bk" style="background-image:url('${esc(m.img)}')"></i>`:''}<img class="photo" src="${esc(m.img)}" alt="" loading="lazy">${m.c==='drink'&&m.w?`<b class="vol">${esc(m.w)}</b>`:''}`:(ic[m.i||m.c]||ic.burger)}<img class="stamp" src="logo-s.jpg" alt=""><span class="burst"><img src="logo.jpg" alt=""></span>${m.t&&T[L][m.t]?`<span class="tag${m.t==='best'?' y':m.t==='new'?' n':''}">${T[L][m.t]}</span>`:''}</div><h3>${esc(m.n[li()])}</h3>${m.w?`<span class="wt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l2 13H4z"/><circle cx="12" cy="5" r="2"/></svg>${esc(m.w)}</span>`:''}<p>${esc(m.d[li()])}</p><div class="ft"><span class="price">${fmt(m.p)}</span>${ctl(m)}</div></article>`).join('')}</div></section>`).join('');obs()}
 function drawCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&menu.some(m=>m.id===k));
   let sum=0,n=0;
