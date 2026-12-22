@@ -12,6 +12,7 @@
 :root.dk{color-scheme:dark;--bg:#0e0e10;--card:#1b1b1f;--ink:#f5f1ee;--mut:#a9a3a0;--line:#2c2c31;--soft:#26262b;--glow:#34343a;--sh:rgba(0,0,0,.5);--strip:#1b1b1f}
 
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{transition:background .2s,color .2s;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:900;line-height:1.08;margin:0}
 .w{max-width:1240px;margin:auto;padding:0 20px}
@@ -255,6 +256,16 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 .df label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .df input,.df textarea,.df select{font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 .row2{display:flex;justify-content:space-between;font-size:15px;color:var(--mut)}
+.payg{display:grid;gap:8px}
+.payg .pl{font-size:13px;color:var(--mut)}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.po{display:grid;justify-items:center;gap:2px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center;transition:border-color .15s,background .15s,transform .1s}
+.po svg{width:26px;height:26px;color:var(--mut)}
+.po b{font-size:14px}.po small{font-size:11px;color:var(--mut);line-height:1.2}
+.po[aria-checked=true]{border-color:var(--red);background:var(--soft);box-shadow:0 4px 14px rgba(255,45,26,.2)}
+.po[aria-checked=true] svg{color:var(--red)}
+.po:active{transform:scale(.97)}
+.pnote{margin:0;font-size:13px;background:var(--soft);border-radius:12px;padding:10px 12px}
 .tot{display:flex;justify-content:space-between;font-weight:900;font-size:22px}
 .go{background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;font-weight:700;font-size:17px}
 .ok{border-radius:12px;padding:12px;display:none;color:#fff}
@@ -273,7 +284,15 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
     <label><span data-i="fPhone">Телефон</span><input id="phone" type="tel" required autocomplete="tel" inputmode="tel" value="+996 " placeholder="+996 555 123 456" pattern="\+996\s?\d{3}\s?\d{3}\s?\d{3}" title="Например: +996 555 123 456"></label>
     <label id="addrL"><span data-i="fAddrIn">Адрес доставки</span><textarea id="addr" rows="2"></textarea></label>
     <label><span data-i="fBr">Филиал</span><select id="br"><option value="osh" data-i="brOsh">Ош, Отуз-Адыр</option><option value="kur" data-i="brKur">Куршаб</option></select></label>
-    <label><span data-i="fPay">Оплата</span><select id="pay"><option value="cash" data-i="cash">Наличными курьеру</option><option value="card" data-i="card">Картой курьеру</option><option value="qr" data-i="qr">QR (Элсом, MBank, О!Деньги)</option></select></label>
+    <div class="payg"><span class="pl" data-i="fPay">Способ оплаты</span><input type="hidden" id="pay" value="cash">
+      <div class="pays" role="radiogroup">
+        <button type="button" class="po" role="radio" data-p="cash" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><b data-i="pCash">Наличными</b><small data-i="pCashS">курьеру или в кассе</small></button>
+        <button type="button" class="po" role="radio" data-p="card" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b data-i="pCard">Картой</b><small data-i="pCardS">терминал у курьера</small></button>
+        <button type="button" class="po" role="radio" data-p="qr" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><b data-i="pQr">QR / перевод</b><small>Элсом · MBank · О!Деньги</small></button>
+      </div>
+      <label id="chgL"><span data-i="fChg">С какой суммы подготовить сдачу?</span><input id="chg" type="number" inputmode="numeric" min="0" step="10" placeholder="Например, 2000"></label>
+      <p class="pnote" id="pnote" hidden></p>
+    </div>
     <label><span data-i="fCom">Комментарий</span><input id="com"></label>
     <button class="go" type="submit" data-i="send">Оформить заказ</button>
     <div class="ok" id="ok" role="status"></div>
@@ -283,8 +302,8 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 <script>
 {
 const T={
-ru:{city:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10:00–03:00',nMenu:'Меню',nPromo:'Акции',nDel:'Доставка',nCont:'Контакты',phSmall:'заказ и вопросы',h1:'УЧА — <em>дайыма даамдуу!</em>',h1p:'Бургеры, пицца, суши, крылышки и шаурма. Привезём горячим за 30 минут.',order:'Заказать',s2h:'Комбо за <em>450 с</em>',s2p:'Бургер Уча Классик, картошка фри и напиток 0,5 л. Выгоднее на 50 сом.',toCart:'В корзину',s3h:'Доставка <em>{fee} с</em>',s3p:'При заказе от {free} с — бесплатно. Оплата наличными, картой или QR.',more:'Подробнее',p1:'на первый заказ через сайт',p2:'третья пицца в подарок',p3:'соус в подарок к каждому комбо',sample:'Цены и блюда указаны для примера — замените на свои.',dH:'Как мы доставляем',callTxt:'Заказ по телефону и вопросы:',d1:'Выберите блюда',d1s:'Добавьте в корзину всё, что хочется',d2:'Оформите заказ',d2s:'Имя, телефон и адрес — и всё',d3:'Готовим сразу',d3s:'Каждый бургер — только после заказа',d4:'Привозим за 30 мин',d4s:'Доставка {fee} с, от {free} с — бесплатно',fAbout:'Горячий фастфуд с доставкой. Свежее мясо каждый день, свой хлеб и фирменные соусы.',fAddr:'Наши адреса',fAddrV:'1. г. Ош, Отуз-Адыр<br>2. с. Куршаб',fTime:'Время работы',fTimeV:'Ежедневно 10:00 — 03:00',fCont:'Контакты',cart:'Корзина',mDel:'Доставка',mPick:'Самовывоз',sub:'Сумма',dlv:'Доставка',total:'Итого',fName:'Имя',fPhone:'Телефон',fAddrIn:'Адрес доставки',fPay:'Оплата',cash:'Наличными курьеру',card:'Картой курьеру',qr:'QR (Элсом, MBank, О!Деньги)',fBr:'Филиал',brOsh:'Ош, Отуз-Адыр',brKur:'Куршаб',fCom:'Комментарий',send:'Оформить заказ',add:'+ Добавить',empty:'Корзина пуста. Выберите что-нибудь вкусное!',free:'бесплатно',needItems:'Сначала добавьте блюда в корзину.',thanks:n=>`Спасибо, ${n}! Заказ принят. Мы скоро вам позвоним.`,sending:'Отправляем заказ…',fail:'Не удалось отправить заказ. Позвоните нам: +996 558 212 000',hit:'Хит',hot:'Острое',best:'Выгодно',new:'Новинка'},
-ky:{city:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10:00–03:00',nMenu:'Меню',nPromo:'Акциялар',nDel:'Жеткирүү',nCont:'Байланыш',phSmall:'заказ жана суроолор',h1:'УЧА — <em>дайыма даамдуу!</em>',h1p:'Бургер, пицца, суши, канаттар жана шаурма. 30 мүнөттө ысык бойдон жеткиребиз.',order:'Заказ берүү',s2h:'Комбо <em>450 с</em>',s2p:'Уча Классик бургер, фри жана 0,5 л суусундук. 50 сомго арзан.',toCart:'Себетке',s3h:'Жеткирүү <em>{fee} сом</em>',s3p:'{free} сомдон ашкан заказга — акысыз. Накталай, карта же QR менен төлөйсүз.',more:'Кененирээк',p1:'сайт аркылуу биринчи заказга',p2:'үчүнчү пицца белекке',p3:'ар бир комбого соус белекке',sample:'Баалар жана тамактар үлгү катары берилди — өзүңүздүкүнө алмаштырыңыз.',callTxt:'Телефон аркылуу заказ жана суроолор:',dH:'Кантип жеткиребиз',d1:'Тамак тандаңыз',d1s:'Каалаганыңызды себетке кошуңуз',d2:'Заказ бериңиз',d2s:'Аты, телефон жана дарек — болду',d3:'Дароо бышырабыз',d3s:'Ар бир бургер заказдан кийин гана',d4:'30 мүнөттө жеткиребиз',d4s:'Жеткирүү {fee} сом, {free} сомдон — акысыз',fAbout:'Жеткирүү менен ысык фастфуд. Күн сайын жаңы эт, өз наныбыз жана фирмалык соустар.',fAddr:'Биздин даректер',fAddrV:'1. Ош ш., Отуз-Адыр<br>2. Куршаб а.',fTime:'Иш убактысы',fTimeV:'Күн сайын 10:00 — 03:00',fCont:'Байланыш',cart:'Себет',mDel:'Жеткирүү',mPick:'Өзүм алам',sub:'Сумма',dlv:'Жеткирүү',total:'Жалпы',fName:'Атыңыз',fPhone:'Телефон',fAddrIn:'Жеткирүү дареги',fPay:'Төлөм',cash:'Курьерге накталай',card:'Курьерге карта менен',qr:'QR (Элсом, MBank, О!Деньги)',fBr:'Филиал',brOsh:'Ош, Отуз-Адыр',brKur:'Куршаб',fCom:'Комментарий',send:'Заказ берүү',add:'+ Кошуу',empty:'Себет бош. Даамдуу бир нерсе тандаңыз!',free:'акысыз',needItems:'Адегенде себетке тамак кошуңуз.',thanks:n=>`Рахмат, ${n}! Заказ кабыл алынды. Жакында сизге чалабыз.`,sending:'Заказ жөнөтүлүүдө…',fail:'Заказ жөнөтүлгөн жок. Бизге чалыңыз: +996 558 212 000',hit:'Хит',hot:'Ачуу',best:'Үнөмдүү',new:'Жаңы'}
+ru:{city:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10:00–03:00',nMenu:'Меню',nPromo:'Акции',nDel:'Доставка',nCont:'Контакты',phSmall:'заказ и вопросы',h1:'УЧА — <em>дайыма даамдуу!</em>',h1p:'Бургеры, пицца, суши, крылышки и шаурма. Привезём горячим за 30 минут.',order:'Заказать',s2h:'Комбо за <em>450 с</em>',s2p:'Бургер Уча Классик, картошка фри и напиток 0,5 л. Выгоднее на 50 сом.',toCart:'В корзину',s3h:'Доставка <em>{fee} с</em>',s3p:'При заказе от {free} с — бесплатно. Оплата наличными, картой или QR.',more:'Подробнее',p1:'на первый заказ через сайт',p2:'третья пицца в подарок',p3:'соус в подарок к каждому комбо',sample:'Цены и блюда указаны для примера — замените на свои.',dH:'Как мы доставляем',callTxt:'Заказ по телефону и вопросы:',d1:'Выберите блюда',d1s:'Добавьте в корзину всё, что хочется',d2:'Оформите заказ',d2s:'Имя, телефон и адрес — и всё',d3:'Готовим сразу',d3s:'Каждый бургер — только после заказа',d4:'Привозим за 30 мин',d4s:'Доставка {fee} с, от {free} с — бесплатно',fAbout:'Горячий фастфуд с доставкой. Свежее мясо каждый день, свой хлеб и фирменные соусы.',fAddr:'Наши адреса',fAddrV:'1. г. Ош, Отуз-Адыр<br>2. с. Куршаб',fTime:'Время работы',fTimeV:'Ежедневно 10:00 — 03:00',fCont:'Контакты',cart:'Корзина',mDel:'Доставка',mPick:'Самовывоз',sub:'Сумма',dlv:'Доставка',total:'Итого',fName:'Имя',fPhone:'Телефон',fAddrIn:'Адрес доставки',fPay:'Способ оплаты',pCash:'Наличными',pCashS:'курьеру или в кассе',pCard:'Картой',pCardS:'терминал у курьера',pQr:'QR / перевод',fChg:'С какой суммы подготовить сдачу?',nCard:'Курьер привезёт терминал — оплатите картой при получении.',nQr:'После заказа мы позвоним и пришлём QR-код или номер для перевода (Элсом, MBank, О!Деньги).',nPickCash:'Оплатите на кассе при получении заказа.',chgBad:'Сумма для сдачи меньше суммы заказа.',fBr:'Филиал',brOsh:'Ош, Отуз-Адыр',brKur:'Куршаб',fCom:'Комментарий',send:'Оформить заказ',add:'+ Добавить',empty:'Корзина пуста. Выберите что-нибудь вкусное!',free:'бесплатно',needItems:'Сначала добавьте блюда в корзину.',thanks:n=>`Спасибо, ${n}! Заказ принят. Мы скоро вам позвоним.`,sending:'Отправляем заказ…',fail:'Не удалось отправить заказ. Позвоните нам: +996 558 212 000',hit:'Хит',hot:'Острое',best:'Выгодно',new:'Новинка'},
+ky:{city:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10:00–03:00',nMenu:'Меню',nPromo:'Акциялар',nDel:'Жеткирүү',nCont:'Байланыш',phSmall:'заказ жана суроолор',h1:'УЧА — <em>дайыма даамдуу!</em>',h1p:'Бургер, пицца, суши, канаттар жана шаурма. 30 мүнөттө ысык бойдон жеткиребиз.',order:'Заказ берүү',s2h:'Комбо <em>450 с</em>',s2p:'Уча Классик бургер, фри жана 0,5 л суусундук. 50 сомго арзан.',toCart:'Себетке',s3h:'Жеткирүү <em>{fee} сом</em>',s3p:'{free} сомдон ашкан заказга — акысыз. Накталай, карта же QR менен төлөйсүз.',more:'Кененирээк',p1:'сайт аркылуу биринчи заказга',p2:'үчүнчү пицца белекке',p3:'ар бир комбого соус белекке',sample:'Баалар жана тамактар үлгү катары берилди — өзүңүздүкүнө алмаштырыңыз.',callTxt:'Телефон аркылуу заказ жана суроолор:',dH:'Кантип жеткиребиз',d1:'Тамак тандаңыз',d1s:'Каалаганыңызды себетке кошуңуз',d2:'Заказ бериңиз',d2s:'Аты, телефон жана дарек — болду',d3:'Дароо бышырабыз',d3s:'Ар бир бургер заказдан кийин гана',d4:'30 мүнөттө жеткиребиз',d4s:'Жеткирүү {fee} сом, {free} сомдон — акысыз',fAbout:'Жеткирүү менен ысык фастфуд. Күн сайын жаңы эт, өз наныбыз жана фирмалык соустар.',fAddr:'Биздин даректер',fAddrV:'1. Ош ш., Отуз-Адыр<br>2. Куршаб а.',fTime:'Иш убактысы',fTimeV:'Күн сайын 10:00 — 03:00',fCont:'Байланыш',cart:'Себет',mDel:'Жеткирүү',mPick:'Өзүм алам',sub:'Сумма',dlv:'Жеткирүү',total:'Жалпы',fName:'Атыңыз',fPhone:'Телефон',fAddrIn:'Жеткирүү дареги',fPay:'Төлөө жолу',pCash:'Накталай',pCashS:'курьерге же кассага',pCard:'Карта менен',pCardS:'курьерде терминал бар',pQr:'QR / которуу',fChg:'Канча сомдон кайтарым даярдайлы?',nCard:'Курьер терминал алып келет — алганда карта менен төлөйсүз.',nQr:'Заказдан кийин чалып, QR-код же которуу үчүн номер жиберебиз (Элсом, MBank, О!Деньги).',nPickCash:'Заказды алганда кассага төлөйсүз.',chgBad:'Кайтарым үчүн сумма заказдан аз болуп калды.',fBr:'Филиал',brOsh:'Ош, Отуз-Адыр',brKur:'Куршаб',fCom:'Комментарий',send:'Заказ берүү',add:'+ Кошуу',empty:'Себет бош. Даамдуу бир нерсе тандаңыз!',free:'акысыз',needItems:'Адегенде себетке тамак кошуңуз.',thanks:n=>`Рахмат, ${n}! Заказ кабыл алынды. Жакында сизге чалабыз.`,sending:'Заказ жөнөтүлүүдө…',fail:'Заказ жөнөтүлгөн жок. Бизге чалыңыз: +996 558 212 000',hit:'Хит',hot:'Ачуу',best:'Үнөмдүү',new:'Жаңы'}
 };
 const ic={
 burger:'<svg viewBox="0 0 120 110"><defs><linearGradient id="gBun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b955"/><stop offset="1" stop-color="#d9822b"/></linearGradient><linearGradient id="gMeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a1d"/><stop offset="1" stop-color="#4a200f"/></linearGradient></defs><ellipse cx="60" cy="104" rx="46" ry="4" fill="#000" opacity=".12"/><path d="M14 88h92v3q0 13-46 13T14 91z" fill="url(#gBun)"/><rect x="10" y="70" width="100" height="18" rx="9" fill="url(#gMeat)"/><path d="M16 74q6-3 12 0t12 0t12 0t12 0t12 0t12 0t12 0" stroke="#9c4f28" stroke-width="2" fill="none" opacity=".6"/><path d="M8 66h104l-10 10-8-6-8 7-8-6-8 7-8-6-8 7-8-6-8 7-8-6-8 6z" fill="#ffc531"/><rect x="12" y="58" width="96" height="9" rx="4.5" fill="#e63b2e"/><path d="M8 58q7-9 14 0t14 0t14 0t14 0t14 0t14 0t14 0v3H8z" fill="#5cb83a"/><path d="M12 56Q12 12 60 12T108 56z" fill="url(#gBun)"/><path d="M24 40Q30 20 56 17" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/><g fill="#fff3cf"><ellipse cx="42" cy="32" rx="3.5" ry="2" transform="rotate(-20 42 32)"/><ellipse cx="60" cy="24" rx="3.5" ry="2"/><ellipse cx="78" cy="32" rx="3.5" ry="2" transform="rotate(20 78 32)"/><ellipse cx="52" cy="42" rx="3.5" ry="2"/><ellipse cx="70" cy="44" rx="3.5" ry="2"/><ellipse cx="88" cy="44" rx="3.5" ry="2" transform="rotate(25 88 44)"/></g></svg>',
@@ -357,7 +376,7 @@ let menu=[
 document.body.insertAdjacentHTML('afterbegin','<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'+Object.values(ic).join('')+'</div>');
 const $=i=>document.getElementById(i);
 const SB='https://lhjqrrpxsnnahdvdstxe.supabase.co',KEY='sb_publishable_ssbe8dqMqujlYuzwC2S5zw_eP_4DVAm',H={apikey:KEY,Authorization:'Bearer '+KEY};
-let FEE=199,FREE=2000;
+let FEE=199,FREE=2000,curTotal=0;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L='ru',mode='del',cart={};
 try{cart=JSON.parse(localStorage.getItem('ucha-cart')||'{}');L=localStorage.getItem('ucha-lang')||'ru'}catch(e){}
@@ -371,7 +390,7 @@ function drawCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&menu.some(m=>m.id===k));
   let sum=0,n=0;
   $('items').innerHTML=ids.length?ids.map(k=>{const m=menu.find(x=>x.id===k);sum+=m.p*cart[k];n+=cart[k];return `<div class="ci"><div class="mini">${m.img?`<img src="${esc(m.img)}" alt="">`:(ic[m.i||m.c]||ic.burger)}</div><div><b>${esc(m.n[li()])}</b><br><span style="color:var(--mut)">${fmt(m.p*cart[k])}</span></div>${ctl(m)}</div>`}).join(''):`<div class="empty">${T[L].empty}</div>`;
-  const del=mode==='pick'||sum===0||sum>=FREE?0:FEE;
+  const del=mode==='pick'||sum===0||sum>=FREE?0:FEE;curTotal=sum+del;
   $('sub').textContent=fmt(sum);$('dlv').textContent=del?fmt(del):T[L].free;$('total').textContent=fmt(sum+del);
   $('cnt').textContent=n;$('cartSum').textContent=fmt(sum);$('fabSum').textContent=`${n} · ${fmt(sum+del)}`;
   $('fab').classList.toggle('on',n>0);save();
@@ -380,7 +399,7 @@ function lang(){
   document.documentElement.lang=L==='ky'?'ky':'ru';
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(typeof v==='string')e.innerHTML=v.replace(/\{fee\}/g,FEE).replace(/\{free\}/g,FREE)});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
-  drawCats();drawMenu();drawCart();
+  drawCats();drawMenu();drawCart();if(window.payUI)payUI();
 }
 let io;
 function obs(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#cats a').forEach(a=>a.classList.toggle('on',a.dataset.c===e.target.id.slice(2)))}}),{rootMargin:'-140px 0px -60% 0px'});document.querySelectorAll('.sec').forEach(s=>io.observe(s))}
@@ -397,7 +416,7 @@ document.addEventListener('click',e=>{const it=e.target.closest('.item');if(it&&
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.add)change(t.dataset.add,1);else if(t.dataset.inc)change(t.dataset.inc,1);else if(t.dataset.dec)change(t.dataset.dec,-1);
   else if(t.dataset.l){L=t.dataset.l;lang()}
-  else if(t.dataset.m){mode=t.dataset.m;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b===t));$('addrL').style.display=mode==='pick'?'none':'';drawCart()}});
+  else if(t.dataset.m){mode=t.dataset.m;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b===t));$('addrL').style.display=mode==='pick'?'none':'';drawCart();payUI()}});
 const open=v=>{$('drawer').classList.toggle('on',v);$('ov').classList.toggle('on',v)};
 $('openCart').onclick=$('fab').onclick=()=>open(true);$('closeCart').onclick=$('ov').onclick=()=>open(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
@@ -414,13 +433,18 @@ const PH=$('phone');
 const fixPh=()=>{let d=PH.value.replace(/\D/g,'');if(d.startsWith('996'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);d=d.slice(0,9);PH.value='+996 '+[d.slice(0,3),d.slice(3,6),d.slice(6,9)].filter(Boolean).join(' ')};
 PH.addEventListener('input',fixPh);PH.addEventListener('focus',()=>{if(!PH.value.startsWith('+996'))fixPh();setTimeout(()=>PH.setSelectionRange(PH.value.length,PH.value.length))});
 PH.addEventListener('keydown',e=>{if((e.key==='Backspace'&&PH.selectionStart<=5&&PH.selectionEnd<=5))e.preventDefault()});
-$('form').addEventListener('reset',()=>setTimeout(()=>PH.value='+996 '));
+$('form').addEventListener('reset',()=>setTimeout(()=>{PH.value='+996 ';$('pay').value='cash';payUI()}));
+window.payUI=()=>{const p=$('pay').value;document.querySelectorAll('.po').forEach(b=>b.setAttribute('aria-checked',b.dataset.p===p));
+  $('chgL').hidden=!(p==='cash'&&mode==='del');const n=$('pnote');const t=p==='card'?T[L].nCard:p==='qr'?T[L].nQr:mode==='pick'?T[L].nPickCash:'';n.hidden=!t;n.textContent=t};
+document.addEventListener('click',e=>{const b=e.target.closest('.po');if(b){$('pay').value=b.dataset.p;payUI()}});
 $('form').addEventListener('submit',async e=>{e.preventDefault();const ok=$('ok');ok.style.display='block';
   if($('cnt').textContent==='0'){ok.style.background='var(--red)';ok.textContent=T[L].needItems;return}
   if(mode==='del'&&!$('addr').value.trim()){$('addr').focus();ok.style.display='none';return}
   const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;ok.style.background='#555';ok.textContent=T[L].sending;
   const items=Object.keys(cart).filter(k=>cart[k]>0).map(id=>({id,qty:cart[id]}));
-  const body={name:$('name').value.trim(),phone:$('phone').value.trim(),mode,address:mode==='del'?$('addr').value.trim():null,branch:$('br').value,pay:$('pay').value,comment:$('com').value.trim()||null,items};
+  const chg=$('pay').value==='cash'&&mode==='del'&&$('chg').value?Math.round(+$('chg').value):null;
+  if(chg!==null&&chg<curTotal){btn.disabled=false;ok.style.background='var(--red)';ok.textContent=T[L].chgBad;$('chg').focus();return}
+  const body={name:$('name').value.trim(),phone:$('phone').value.trim(),mode,address:mode==='del'?$('addr').value.trim():null,branch:$('br').value,pay:$('pay').value,comment:$('com').value.trim()||null,change_from:chg,items};
   try{
     const r=await fetch(SB+'/rest/v1/orders',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
     if(!r.ok)throw new Error(r.status);
