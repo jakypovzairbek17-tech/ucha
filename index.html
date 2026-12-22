@@ -270,7 +270,7 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
     <div class="row2"><span data-i="dlv">Доставка</span><span id="dlv">0 с</span></div>
     <div class="tot"><span data-i="total">Итого</span><span id="total">0 с</span></div>
     <label><span data-i="fName">Имя</span><input id="name" required autocomplete="name"></label>
-    <label><span data-i="fPhone">Телефон</span><input id="phone" type="tel" required autocomplete="tel" placeholder="+996 ..."></label>
+    <label><span data-i="fPhone">Телефон</span><input id="phone" type="tel" required autocomplete="tel" inputmode="tel" value="+996 " placeholder="+996 555 123 456" pattern="\+996\s?\d{3}\s?\d{3}\s?\d{3}" title="Например: +996 555 123 456"></label>
     <label id="addrL"><span data-i="fAddrIn">Адрес доставки</span><textarea id="addr" rows="2"></textarea></label>
     <label><span data-i="fBr">Филиал</span><select id="br"><option value="osh" data-i="brOsh">Ош, Отуз-Адыр</option><option value="kur" data-i="brKur">Куршаб</option></select></label>
     <label><span data-i="fPay">Оплата</span><select id="pay"><option value="cash" data-i="cash">Наличными курьеру</option><option value="card" data-i="card">Картой курьеру</option><option value="qr" data-i="qr">QR (Элсом, MBank, О!Деньги)</option></select></label>
@@ -410,6 +410,11 @@ $('dots').addEventListener('click',e=>{const s=e.target.dataset.s;if(s!=null)go(
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 let auto=setInterval(()=>go(cur+1),6000);sl.addEventListener('pointerdown',()=>clearInterval(auto));
+const PH=$('phone');
+const fixPh=()=>{let d=PH.value.replace(/\D/g,'');if(d.startsWith('996'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);d=d.slice(0,9);PH.value='+996 '+[d.slice(0,3),d.slice(3,6),d.slice(6,9)].filter(Boolean).join(' ')};
+PH.addEventListener('input',fixPh);PH.addEventListener('focus',()=>{if(!PH.value.startsWith('+996'))fixPh();setTimeout(()=>PH.setSelectionRange(PH.value.length,PH.value.length))});
+PH.addEventListener('keydown',e=>{if((e.key==='Backspace'&&PH.selectionStart<=5&&PH.selectionEnd<=5))e.preventDefault()});
+$('form').addEventListener('reset',()=>setTimeout(()=>PH.value='+996 '));
 $('form').addEventListener('submit',async e=>{e.preventDefault();const ok=$('ok');ok.style.display='block';
   if($('cnt').textContent==='0'){ok.style.background='var(--red)';ok.textContent=T[L].needItems;return}
   if(mode==='del'&&!$('addr').value.trim()){$('addr').focus();ok.style.display='none';return}
