@@ -126,9 +126,9 @@ header.h .w{display:flex;align-items:center;gap:20px;height:68px}
     <div class="nyx"><h2 id="nybH"><span id="nybT">Жаңы жылыңыздар менен!</span> <em data-i="ny">С Новым 2027 годом!</em></h2><p data-i="nyP">Соберите праздничный стол с УЧА: пицца, шаурма и холодная кола. Привезём горячим.</p>
       <div class="nyr"><a class="btn by" href="#menu" data-i="nyM">Смотреть меню</a><a class="btn nyo" href="#c-combo" data-i="nyK">Выбрать комбо</a></div></div>
     <div class="nys"><img class="nyt" src="img/ny-tree.webp" alt="" width="640" height="800" loading="lazy"><i class="tw" aria-hidden="true"></i>
-      <a class="sp sp1" href="#c-pizza" data-l="0" aria-label="Пицца"><i data-n="60" data-s="7" data-f="img/ny-pizza.webp"></i></a>
-      <a class="sp sp2" href="#c-shaurma" data-l="1" aria-label="Шаурма"><i data-n="60" data-s="6" data-f="img/ny-shaurma.webp"></i></a>
-      <a class="sp sp3" href="#c-drink" data-l="2" aria-label="Кола"><i data-n="30" data-s="3" data-f="img/ny-cola.webp"></i></a></div>
+      <a class="sp sp1" href="#c-pizza" data-l="0" aria-label="Пицца"><img src="img/ny-pizza1.webp" alt="" loading="lazy"></a>
+      <a class="sp sp2" href="#c-shaurma" data-l="1" aria-label="Шаурма"><img src="img/ny-shaurma1.webp" alt="" loading="lazy"></a>
+      <a class="sp sp3" href="#c-drink" data-l="2" aria-label="Кола"><img src="img/ny-cola1.webp" alt="" loading="lazy"></a></div>
     <button type="button" class="snw" id="snw" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span id="snwT"></span></button>
   </section>
 </div></section>
@@ -343,7 +343,7 @@ body.nospin .coin{animation:none}
 .nys{position:relative;height:330px;isolation:isolate}.nyt{z-index:2;position:absolute;left:50%;bottom:16px;height:304px;width:auto;transform:translateX(-50%)}
 .tw{z-index:2;position:absolute;left:50%;bottom:16px;width:243px;height:304px;transform:translateX(-50%);background:radial-gradient(70px 70px at 50% 10%,rgba(255,216,90,.55),transparent 70%),radial-gradient(130px 150px at 50% 62%,rgba(255,190,90,.22),transparent 72%);animation:tw 2.6s ease-in-out infinite;pointer-events:none}@keyframes tw{50%{opacity:.25}}
 .sp{position:absolute;display:block;left:50%;bottom:26px;z-index:3;transform-origin:50% 100%;will-change:transform}.sp:focus-visible{outline:3px solid #ffd84d;outline-offset:4px;border-radius:14px}
-.sp i{display:block;width:100%;height:100%;background-repeat:no-repeat;background-size:1000% auto;filter:drop-shadow(0 10px 9px rgba(110,20,0,.38))}
+.sp img{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 9px rgba(110,20,0,.38))}
 .sp1{width:164px;height:152.3px;margin-left:-82px}.sp2{width:129px;height:172px;margin-left:-64.5px}.sp3{width:78px;height:165.8px;margin-left:-39px}
 .snw{position:absolute;right:14px;top:14px;z-index:5;display:flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;border:0;background:#a90c0c;color:#fff;font-weight:600;font-size:14px}.snw svg{width:18px;height:18px}
 @media(max-width:860px){.nyb{grid-template-columns:minmax(0,1fr)}.nyx{padding:66px 20px 0}.nys{height:290px;width:100%;max-width:430px;margin:6px auto 0}.nyt{height:266px}.tw{height:266px;width:213px}.nyb{background:radial-gradient(330px 270px at 50% calc(100% - 150px),#ffe27a 0,rgba(255,184,40,.85) 38%,transparent 74%),linear-gradient(160deg,#d50f12,#ee1f12 55%,#ff5a14)}.sp{bottom:20px}.sp1{width:122px;height:113.3px;margin-left:-61px}.sp2{width:99px;height:132px;margin-left:-49.5px}.sp3{width:60px;height:127.5px;margin-left:-30px}.hill{height:64px}}
@@ -522,15 +522,12 @@ if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWo
 const NYB=(()=>{const box=$('nyb'),c=$('nybC'),x=c.getContext('2d'),b=$('snw'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let snow=!calm,seen=false,raf=0,W=0,H=0,last=0,t0=0;
  try{const v=localStorage.getItem('ucha_snow');if(v)snow=v==='1'}catch(e){}
  const fl=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,v:.05+Math.random()*.08,p:Math.random()*6}));
- const sp=[...box.querySelectorAll('.sp i')].map(e=>({e,a:e.parentNode,n:+e.dataset.n,s:+e.dataset.s,k:-1,ok:false}));
- const show=(o,k)=>{if(k===o.k)return;o.k=k;o.e.style.backgroundPosition=(k%10)/9*100+'% '+Math.floor(k/10)/(o.n/10-1)*100+'%'};
+ const sp=[...box.querySelectorAll('.sp')].map(a=>({a}));
  let ang=.6,hold=false;const orbit=()=>{const w=box.querySelector('.nys').clientWidth,R=Math.min(w/2-(w<460?58:80),225);sp.forEach((o,i)=>{const q=ang+i*2.0944,d=Math.sin(q),z=.86+.17*d;o.a.style.transform=`translate(${(Math.cos(q)*R).toFixed(1)}px,${(d*30-14).toFixed(1)}px) scale(${z.toFixed(3)})`;o.a.style.zIndex=d>0?3:1})};
  box.querySelector('.nys').addEventListener('pointerover',e=>{hold=e.pointerType==='mouse'&&!!e.target.closest('.sp')});box.querySelector('.nys').addEventListener('pointerleave',()=>{hold=false});
- const load=()=>sp.forEach(o=>{if(o.w)return;o.w=1;const i=new Image();i.onload=()=>{o.e.style.backgroundImage=`url(${o.e.dataset.f})`;o.ok=true};i.src=o.e.dataset.f;show(o,0)});
  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);orbit()};
  const step=t=>{raf=0;if(!seen||document.hidden)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(!t0)t0=t;
   if(!calm&&!hold){ang+=dt*6.2832/13;orbit()}
-  if(!calm)for(const o of sp)if(o.ok)show(o,Math.floor((t-t0)/1000/o.s*o.n)%o.n);
   x.clearRect(0,0,W,H);if(snow){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();const n=W<600?40:70;for(let i=0;i<n;i++){const f=fl[i];f.y+=f.v*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}const X=f.x*W+Math.sin(t/1400+f.p)*12,Y=f.y*H;x.moveTo(X+f.r,Y);x.arc(X,Y,f.r,0,7)}x.fill()}
   go()};
  const go=()=>{if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
@@ -538,7 +535,6 @@ const NYB=(()=>{const box=$('nyb'),c=$('nybC'),x=c.getContext('2d'),b=$('snw'),c
  b.onclick=()=>{snow=!snow;try{localStorage.setItem('ucha_snow',snow?'1':'0')}catch(e){}lab()};
  document.addEventListener('visibilitychange',go);addEventListener('resize',()=>{if(!box.hidden)size()});
  let init=false;return{lab,on(v){box.hidden=!v;if(!v||init)return;init=true;size();lab();
-  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)load()},{rootMargin:'300px'}).observe(box);
   new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)size();go()},{threshold:.15}).observe(box)}}})();
 window.nyLab=NYB.lab;const applyNY=v=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.body.classList.toggle('nospin',v.spin===false);
  if(v.text)$('nybT').textContent=v.text;for(const l of['ru','ky'])if(typeof v[l]==='string')T[l].ny=esc(v[l]);
