@@ -188,6 +188,16 @@ main{padding-top:18px;padding-bottom:110px}
     <label>Бесплатно от суммы, сом<input id="free" type="number" inputmode="numeric" min="0" step="1" required></label>
     <button class="btn" type="submit">Сохранить</button>
   </form>
+  <form id="nform" class="card" style="display:grid;gap:14px">
+    <h3 style="margin:0">Новогодняя ёлка</h3>
+    <div class="swr"><span id="l1">Показывать ёлку на сайте</span><button type="button" class="sw" role="switch" id="nyon" aria-checked="true" aria-labelledby="l1"></button></div>
+    <div class="swr"><span id="l2">Логотип УЧА вращается</span><button type="button" class="sw" role="switch" id="nysp" aria-checked="true" aria-labelledby="l2"></button></div>
+    <label>Поздравление<input id="nyt" maxlength="40" required></label>
+    <label>Строка ниже, на русском<input id="nyru" maxlength="50"></label>
+    <label>Строка ниже, на кыргызском<input id="nyky" maxlength="50"></label>
+    <label>Показывать до (включительно)<input id="nyu" type="date" required></label>
+    <button class="btn" type="submit">Сохранить текст и дату</button>
+  </form>
   <details class="card"><summary style="font-weight:700;cursor:pointer;min-height:28px">Сменить пароль</summary>
   <form id="pform" style="display:grid;gap:12px;margin-top:12px">
     <label class="pw">Новый пароль (минимум 6 символов)<input id="np" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" aria-label="Показать пароль"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
@@ -266,6 +276,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(620px,calc(100vw - 24px))
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--g);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:1}.dh h2{margin:0;font-size:22px;font-weight:900}
 .dh button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px}
 dialog .mf{border:0;margin:0;padding:20px}
+.swr{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:16px;min-height:44px}.swr .sw{flex:none}
 #t-settings{padding-top:22px}#t-settings .card{border:0;border-radius:18px;box-shadow:0 4px 14px rgba(90,60,0,.1)}#t-settings h3{font-size:22px;font-weight:900}
 .btn.g{background:#fff}
 .authwrap{background:var(--g)}.auth{border:0;border-radius:24px}
@@ -569,7 +580,13 @@ $('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f||
     m.image_url=url;m.id&&document.querySelectorAll(`.mrow[data-id="${CSS.escape(m.id)}"] .ph`).forEach(e=>e.innerHTML=pic(m));toast('Фото добавлено')}catch(e){toast('Не удалось загрузить фото')}});
 
 /* settings */
-async function loadSettings(){const {data}=await sb.from('settings').select('*').eq('key','delivery').maybeSingle();if(data){$('fee').value=data.value.fee;$('free').value=data.value.free_from}}
+const NY={on:true,spin:true,text:'Жаңы жылыңыздар менен!',ru:'С Новым 2027 годом!',ky:'2027-жыл куттуу болсун!',until:'2027-01-14'};let ny={...NY};
+const nyFill=()=>{$('nyon').setAttribute('aria-checked',ny.on);$('nysp').setAttribute('aria-checked',ny.spin);$('nyt').value=ny.text;$('nyru').value=ny.ru;$('nyky').value=ny.ky;$('nyu').value=ny.until};
+const nySave=async(p,msg)=>{const v={...ny,...p};const {error}=await sb.from('settings').upsert({key:'newyear',value:v});if(error){toast('Не сохранилось, попробуйте ещё раз');return false}ny=v;toast(msg);return true};
+for(const [id,k,a,b] of [['nyon','on','Ёлка показывается на сайте','Ёлка убрана с сайта'],['nysp','spin','Логотип вращается','Логотип больше не вращается']])$(id).onclick=async e=>{const t=e.currentTarget,on=!ny[k];t.disabled=true;if(await nySave({[k]:on},on?a:b))t.setAttribute('aria-checked',on);t.disabled=false};
+$('nform').addEventListener('submit',async e=>{e.preventDefault();await nySave({text:$('nyt').value.trim()||NY.text,ru:$('nyru').value.trim(),ky:$('nyky').value.trim(),until:$('nyu').value},'Сохранено')});
+async function loadSettings(){{const {data}=await sb.from('settings').select('*').eq('key','newyear').maybeSingle();if(data?.value)ny={...NY,...data.value};nyFill()}
+  const {data}=await sb.from('settings').select('*').eq('key','delivery').maybeSingle();if(data){$('fee').value=data.value.fee;$('free').value=data.value.free_from}}
 $('sform').addEventListener('submit',async e=>{e.preventDefault();const v={fee:Math.max(0,parseInt($('fee').value)||0),free_from:Math.max(0,parseInt($('free').value)||0)};
   const {error}=await sb.from('settings').upsert({key:'delivery',value:v});toast(error?'Не сохранилось':'Сохранено')});
 $('pform').addEventListener('submit',async e=>{e.preventDefault();if($('np').value!==$('np2').value){toast('Пароли не совпадают');return}

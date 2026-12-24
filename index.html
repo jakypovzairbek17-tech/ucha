@@ -327,6 +327,7 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 .ny small{display:block;font-weight:500;font-size:13px;color:#ffe9a8}
 .ny.min span{opacity:0;transform:translateX(-12px);pointer-events:none;position:absolute;left:84px}
 .lt{animation:lt 1.4s ease-in-out infinite}@keyframes lt{50%{opacity:.3}}
+body.nospin .coin{animation:none}.ny small:empty{display:none}
 .flake{position:fixed;top:-20px;z-index:40;pointer-events:none;color:#fff;text-shadow:0 0 4px #5aa9e6;animation:fall linear forwards}@keyframes fall{to{transform:translate(40px,105vh) rotate(300deg)}}
 @media(max-width:600px){.ny{left:10px;bottom:82px}.tr3{width:62px;height:68px}.ny span{font-size:14px;padding:8px 12px}.ny.min span{left:62px}}
 </style>
@@ -501,8 +502,10 @@ let ip=null;if(matchMedia('(display-mode: standalone)').matches||navigator.stand
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});addEventListener('appinstalled',()=>{$('app').hidden=true});
 $('inst').onclick=async()=>{if(ip){const p=ip;ip=null;p.prompt();await p.userChoice;return}const h=$('ihow');h.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?T[L].aI:T[L].aA;h.hidden=false};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-{const n=$('ny'),d=new Date();if(d<new Date(2027,0,15)){n.hidden=false;if(innerWidth<=600)setTimeout(()=>n.classList.add('min'),6000);
-n.onclick=()=>{n.classList.toggle('min');if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.flake'))return;for(let i=0;i<26;i++){const f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;document.body.appendChild(f);setTimeout(()=>f.remove(),7800)}}}}
+const applyNY=v=>{const n=$('ny'),d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.body.classList.toggle('nospin',v.spin===false);
+ if(v.text)n.querySelector('span').firstChild.data=v.text;for(const l of['ru','ky'])if(typeof v[l]==='string')T[l].ny=esc(v[l]);
+ if(v.on!==false&&day<=(v.until||'2027-01-14')){n.hidden=false;if(innerWidth<=600)setTimeout(()=>n.classList.add('min'),6000);
+n.onclick=()=>{n.classList.toggle('min');if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.flake'))return;for(let i=0;i<26;i++){const f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;document.body.appendChild(f);setTimeout(()=>f.remove(),7800)}}}};
 window.payUI=()=>{const p=$('pay').value;document.querySelectorAll('.po').forEach(b=>b.setAttribute('aria-checked',b.dataset.p===p));
   $('chgL').hidden=!(p==='cash'&&mode==='del');const n=$('pnote');const t=p==='card'?T[L].nCard:p==='qr'?T[L].nQr:mode==='pick'?T[L].nPickCash:'';n.hidden=!t;n.textContent=t};
 document.addEventListener('click',e=>{const b=e.target.closest('.po');if(b){$('pay').value=b.dataset.p;payUI()}});
@@ -536,6 +539,7 @@ lang();mark();
   const [m,st]=await Promise.all([fetch(SB+'/rest/v1/menu_items?select=*&active=eq.true&order=sort',{headers:H}).then(r=>r.ok?r.json():Promise.reject(r.status)),fetch(SB+'/rest/v1/settings?select=*',{headers:H}).then(r=>r.ok?r.json():[])]);
   if(Array.isArray(m)&&m.length){menu=m.map(x=>({id:x.id,c:x.cat,i:x.icon,n:[x.name_ru,x.name_ky||x.name_ru],d:[x.desc_ru||'',x.desc_ky||x.desc_ru||''],p:x.price,t:x.tag||undefined,w:x.weight||null,img:/^https:\/\//.test(x.image_url||'')?x.image_url:null}));for(const k in cart)if(!menu.some(x=>x.id===k))delete cart[k]}
   const d=st.find(x=>x.key==='delivery');if(d){FEE=+d.value.fee||FEE;FREE=+d.value.free_from||FREE}
+  applyNY((st.find(x=>x.key==='newyear')||{}).value||{});
   $('rFee').textContent=FEE+' с';$('rFree').textContent=FREE+' с';
   lang();
 }catch(e){}})();
