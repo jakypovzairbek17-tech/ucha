@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>УЧА — админ панель</title>
+<link rel="manifest" href="admin.webmanifest"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="img/icon-admin.png"><meta name="apple-mobile-web-app-title" content="УЧА Админ"><meta name="theme-color" content="#0b5e30">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#ff2d1a;--yel:#ffd000;--bg:#fff6ec;--card:#fff;--ink:#1b1f2a;--mut:#6b7280;--line:#e6e9ef;--side:#fff;--ok:#16a34a;--blue:#2563eb;--sh:0 6px 24px rgba(20,30,60,.06)}
@@ -574,6 +575,7 @@ $('sform').addEventListener('submit',async e=>{e.preventDefault();const v={fee:M
 $('pform').addEventListener('submit',async e=>{e.preventDefault();if($('np').value!==$('np2').value){toast('Пароли не совпадают');return}
   const {error}=await sb.auth.updateUser({password:$('np').value});$('np').value='';$('np2').value='';toast(error?'Не удалось: '+error.message:'Пароль изменён',4000)});
 
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 drawFilter();
 sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;view('newpw')}});
 if(/type=recovery/.test(location.hash)){recovering=true;setTimeout(()=>view('newpw'),300)}else start();

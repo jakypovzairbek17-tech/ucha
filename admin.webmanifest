@@ -1,0 +1,25 @@
+{
+ "id": "https://jakypovzairbek17-tech.github.io/ucha/admin.html",
+ "name": "УЧА — админ панель",
+ "short_name": "УЧА Админ",
+ "lang": "ru",
+ "start_url": "./admin.html",
+ "scope": "./admin.html",
+ "display": "standalone",
+ "background_color": "#0b5e30",
+ "theme_color": "#0b5e30",
+ "icons": [
+  {
+   "src": "img/icon-admin.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-admin.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
