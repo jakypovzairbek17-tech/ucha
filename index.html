@@ -186,7 +186,8 @@ body{background-image:radial-gradient(900px 500px at 100% 0,rgba(255,208,0,.14),
 .sec{overflow:visible}
 .pic.dr{aspect-ratio:1/1!important;overflow:hidden;background:#fff}
 .pic.dr .photo{object-fit:contain;border-radius:0}
-.vol{position:absolute;right:10px;bottom:10px;background:var(--red);color:#fff;font-size:18px;font-weight:900;border-radius:12px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.vol{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:17px;font-weight:900;border-radius:12px;padding:4px 12px;white-space:nowrap}
+@media(max-width:600px){.vol{left:6px;top:6px;font-size:14px;padding:3px 9px}}
 .cats{position:sticky;top:68px;z-index:12;background:var(--bg);padding:12px 0;margin-top:20px;border-bottom:1px solid var(--line)}
 .cats .w{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--strip);border-radius:16px;padding:6px;max-width:1240px}
 .cats{padding:10px 16px!important}
@@ -431,7 +432,7 @@ const save=()=>{try{localStorage.setItem('ucha-cart',JSON.stringify(cart));local
 const fmt=n=>n.toLocaleString('ru-RU')+' с';
 const ctl=m=>cart[m.id]>0?`<div class="step"><button data-dec="${m.id}" aria-label="−">−</button><b>${cart[m.id]}</b><button data-inc="${m.id}" aria-label="+">+</button></div>`:`<button class="add" data-add="${m.id}">${T[L].add}</button>`;
 function drawCats(){$('cats').innerHTML=cats.map(([k,n])=>`<a href="#c-${k}" data-c="${k}">${n[li()]}</a>`).join('')}
-function drawMenu(){$('sections').innerHTML=cats.map(([k,n])=>`<section class="sec" id="c-${k}"><h2>${n[li()]}</h2><div class="grid">${menu.filter(m=>m.c===k).map(m=>`<article class="item${cart[m.id]>0?' in':''}" data-id="${m.id}"><div class="pic${m.c==='drink'?' dr':''}">${m.img?`<img class="photo" src="${esc(m.img)}" alt="" loading="lazy">${m.c==='drink'&&m.w?`<b class="vol">${esc(m.w)}</b>`:''}`:(ic[m.i||m.c]||ic.burger)}<img class="stamp" src="logo-s.jpg" alt=""><span class="burst"><img src="logo.jpg" alt=""></span>${m.t&&T[L][m.t]?`<span class="tag${m.t==='best'?' y':m.t==='new'?' n':''}">${T[L][m.t]}</span>`:''}</div><h3>${esc(m.n[li()])}</h3>${m.w&&m.c!=='drink'?`<span class="wt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l2 13H4z"/><circle cx="12" cy="5" r="2"/></svg>${esc(m.w)}</span>`:''}<p>${esc(m.d[li()])}</p><div class="ft"><span class="price">${fmt(m.p)}</span>${ctl(m)}</div></article>`).join('')}</div></section>`).join('');obs()}
+function drawMenu(){$('sections').innerHTML=cats.map(([k,n])=>`<section class="sec" id="c-${k}"><h2>${n[li()]}</h2><div class="grid">${menu.filter(m=>m.c===k).map(m=>`<article class="item${cart[m.id]>0?' in':''}" data-id="${m.id}"><div class="pic${m.c==='drink'?' dr':''}">${m.img?`<img class="photo" src="${esc(m.img)}" alt="" loading="lazy">${m.c==='drink'&&m.w?`<b class="vol">${esc(m.n[li()])}</b>`:''}`:(ic[m.i||m.c]||ic.burger)}<img class="stamp" src="logo-s.jpg" alt=""><span class="burst"><img src="logo.jpg" alt=""></span>${m.t&&T[L][m.t]?`<span class="tag${m.t==='best'?' y':m.t==='new'?' n':''}">${T[L][m.t]}</span>`:''}</div><h3>${esc(m.n[li()])}</h3>${m.w&&m.c!=='drink'?`<span class="wt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l2 13H4z"/><circle cx="12" cy="5" r="2"/></svg>${esc(m.w)}</span>`:''}<p>${esc(m.d[li()])}</p><div class="ft"><span class="price">${fmt(m.p)}</span>${ctl(m)}</div></article>`).join('')}</div></section>`).join('');obs()}
 function drawCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&menu.some(m=>m.id===k));
   let sum=0,n=0;
